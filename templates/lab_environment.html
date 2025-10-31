@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{challenge.title}} - Security Lab</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/lab.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <!-- Same sidebar as before -->
+    </nav>
+
+    <main class="content">
+        <div class="lab-header">
+            <div class="challenge-info">
+                <h1>{{challenge.title}}</h1>
+                <div class="tags">
+                    <span class="tag difficulty {{challenge.difficulty}}">{{challenge.difficulty}}</span>
+                    <span class="tag category">{{challenge.category}}</span>
+                    <span class="tag points">{{challenge.points}} pts</span>
+                </div>
+            </div>
+            <div class="lab-controls">
+                <button class="btn btn-reset" onclick="resetLab()">Reset Lab</button>
+                <button class="btn btn-hint" onclick="showHint()">Get Hint</button>
+            </div>
+        </div>
+
+        <div class="lab-container">
+            <div class="lab-description">
+                <h2>Challenge Description</h2>
+                <p>{{challenge.description}}</p>
+                
+                <div class="objective-box">
+                    <h3>Objective</h3>
+                    <p>{{challenge.objective}}</p>
+                </div>
+                
+                <div class="tools-required">
+                    <h3>Required Tools</h3>
+                    <ul>
+                        <li>Burp Suite (Proxy Port: {{challenge.proxy_port}})</li>
+                        {% for tool in challenge.required_tools %}
+                        <li>{{tool}}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lab-workspace">
+                <div class="workspace-header">
+                    <div class="target-url">
+                        Target URL: <span>{{challenge.target_url}}</span>
+                    </div>
+                    <div class="proxy-status" id="proxyStatus">
+                        Proxy Status: <span class="status-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="workspace-tabs">
+                    <button class="tab-btn active" data-tab="browser">Browser</button>
+                    <button class="tab-btn" data-tab="terminal">Terminal</button>
+                    <button class="tab-btn" data-tab="notes">Notes</button>
+                </div>
+
+                <div class="workspace-content">
+                    <div class="tab-content active" id="browser">
+                        <iframe src="{{challenge.target_url}}" sandbox="allow-same-origin allow-scripts"></iframe>
+                    </div>
+                    <div class="tab-content" id="terminal">
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <span class="terminal-title">Lab Terminal</span>
+                            </div>
+                            <div class="terminal-body" id="terminalOutput">
+                                <pre>root@security-lab:~# </pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="notes">
+                        <textarea id="labNotes" placeholder="Take your notes here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submission-panel">
+                <form id="flagSubmission" onsubmit="submitFlag(event)">
+                    <input type="text" 
+                           name="flag" 
+                           placeholder="Enter flag (e.g., FLAG{...})" 
+                           pattern="FLAG{.*}" 
+                           required>
+                    <button type="submit" class="btn btn-primary">Submit Flag</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/lab.js"></script>
+</body>
+</html>

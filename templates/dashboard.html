@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Lab Dashboard</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <img src="/static/images/logo.png" alt="Security Lab">
+            <h2>Security Lab</h2>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="/"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/labs"><i class="fas fa-flask"></i> Labs</a></li>
+            <li><a href="/scoreboard"><i class="fas fa-trophy"></i> Scoreboard</a></li>
+            <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <div class="stats-cards">
+            <div class="card">
+                <h3>Challenges Completed</h3>
+                <p class="number">{{stats.completed}}/400</p>
+            </div>
+            <div class="card">
+                <h3>Total Points</h3>
+                <p class="number">{{stats.points}}</p>
+            </div>
+            <div class="card">
+                <h3>Global Rank</h3>
+                <p class="number">#{{stats.rank}}</p>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+                {% for activity in activities %}
+                <div class="activity-item">
+                    <span class="time">{{activity.time}}</span>
+                    <span class="action">{{activity.action}}</span>
+                    <span class="points">+{{activity.points}} pts</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

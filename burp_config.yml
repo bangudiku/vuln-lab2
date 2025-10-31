@@ -1,0 +1,11 @@
+proxy:
+  hostname: 127.0.0.1
+  port: 8080
+
+target_scope:
+  - hostname: localhost
+    port: 5000
+    protocol: http
+
+certificates:
+  ca_certificate: burp_ca.crt

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Challenge Walkthrough - Security Lab</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/walkthrough.css">
+</head>
+<body>
+    <div class="walkthrough-container">
+        <div class="walkthrough-header">
+            <h1>Challenge Walkthrough</h1>
+            <div class="difficulty-badge {{challenge.difficulty}}">
+                {{challenge.difficulty}}
+            </div>
+        </div>
+
+        <div class="steps-container">
+            {% for step in steps %}
+            <div class="step-card">
+                <div class="step-number">Step {{loop.index}}</div>
+                <h3>{{step.title}}</h3>
+                <p class="description">{{step.description}}</p>
+                
+                {% if step.code %}
+                <div class="code-example">
+                    <h4>Code Example:</h4>
+                    <pre><code class="language-{{step.code.language}}">{{step.code.content}}</code></pre>
+                </div>
+                {% endif %}
+
+                {% if step.tool %}
+                <div class="tool-usage">
+                    <h4>Tool Used: {{step.tool.name}}</h4>
+                    <p>{{step.tool.usage}}</p>
+                </div>
+                {% endif %}
+
+                {% if step.screenshot %}
+                <div class="screenshot">
+                    <img src="{{step.screenshot}}" alt="Step {{loop.index}} Screenshot">
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="additional-resources">
+            <h2>Additional Resources</h2>
+            <ul>
+                {% for resource in resources %}
+                <li>
+                    <a href="{{resource.url}}" target="_blank">{{resource.title}}</a>
+                    - {{resource.description}}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="learning-resources">
+            <h2>Learning Resources</h2>
+            
+            <div class="resource-section">
+                <h3>Articles and Documentation</h3>
+                <div class="resource-grid">
+                    {% for article in resources.articles %}
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <span class="difficulty-badge {{article.difficulty}}">
+                                {{article.difficulty}}
+                            </span>
+                        </div>
+                        <h4>{{article.title}}</h4>
+                        <p>{{article.description}}</p>
+                        <a href="{{article.url}}" class="resource-link">Read More</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="resource-section">
+                <h3>Video Tutorials</h3>
+                <div class="video-grid">
+                    {% for video in resources.videos %}
+                    <div class="video-card">
+                        <video controls>
+                            <source src="{{video.path}}" type="video/mp4">
+                        </video>
+                        <h4>{{video.title}}</h4>
+                        <span class="duration">{{video.duration}}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="resource-section">
+                <h3>Tools and Usage Guides</h3>
+                <div class="tools-grid">
+                    {% for tool in resources.tools %}
+                    <div class="tool-card">
+                        <h4>{{tool.name}}</h4>
+                        <p>{{tool.description}}</p>
+                        <a href="{{tool.usage_guide}}" class="guide-link">
+                            View Usage Guide
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="resource-section">
+                <h3>Practice Labs</h3>
+                <div class="labs-grid">
+                    {% for lab in resources.labs %}
+                    <div class="lab-card">
+                        <h4>{{lab.title}}</h4>
+                        <span class="difficulty-badge {{lab.difficulty}}">
+                            {{lab.difficulty}}
+                        </span>
+                        <a href="{{lab.setup_guide}}" class="setup-link">
+                            Setup Guide
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/walkthrough.js"></script>
+</body>
+</html>

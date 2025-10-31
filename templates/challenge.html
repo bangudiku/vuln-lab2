@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Challenge - {{challenge.title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="challenge-container">
+        <div class="challenge-header">
+            <h1>{{challenge.title}}</h1>
+            <span class="badge {{challenge.difficulty}}">{{challenge.difficulty}}</span>
+        </div>
+
+        <div class="challenge-content">
+            <div class="description">
+                <h3>Scenario</h3>
+                <p>{{challenge.scenario}}</p>
+                
+                <h3>Target</h3>
+                <p>{{challenge.target_url}}</p>
+                
+                <h3>Vulnerability Type</h3>
+                <p>{{challenge.vuln_type}}</p>
+            </div>
+
+            <div class="tools">
+                <h3>Required Tools</h3>
+                <ul>
+                    <li>Burp Suite (Port: {{challenge.proxy_port}})</li>
+                    <li>{{challenge.additional_tools}}</li>
+                </ul>
+            </div>
+
+            <div class="submission">
+                <form id="flagForm" onsubmit="submitFlag(event)">
+                    <input type="text" name="flag" placeholder="FLAG{...}">
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+
+            <div class="help-section">
+                <button onclick="showHint()">Need a Hint?</button>
+                <button onclick="showExplanation()" class="hidden" id="explainBtn">
+                    Show Explanation
+                </button>
+            </div>
+
+            <div id="explanation" class="hidden">
+                <h3>Vulnerability Explanation</h3>
+                <p>{{challenge.explanation}}</p>
+                
+                <h3>Impact</h3>
+                <p>{{challenge.impact}}</p>
+                
+                <h3>Mitigation</h3>
+                <p>{{challenge.mitigation}}</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/challenge.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Learning Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Security Challenges</h1>
+    <div class="filters">
+        <select id="difficulty">
+            <option value="all">All Difficulties</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+        </select>
+    </div>
+    <div class="challenges">
+        {% for challenge in challenges %}
+        <div class="challenge-card {{challenge.difficulty}}">
+            <h2>{{challenge.title}}</h2>
+            <p>Difficulty: {{challenge.difficulty}}</p>
+            <p>Points: {{challenge.points}}</p>
+            <a href="/challenge/{{challenge.id}}">Try Challenge</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

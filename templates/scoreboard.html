@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Lab Scoreboard</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/scoreboard.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <!-- Same sidebar as before -->
+    </nav>
+
+    <main class="content">
+        <div class="scoreboard-header">
+            <h1>Global Scoreboard</h1>
+            <div class="filter-controls">
+                <select id="timeRange">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="leaderboard-container">
+            <div class="top-players">
+                <div class="podium second">
+                    <div class="player-info">
+                        <span class="rank">2</span>
+                        <img src="/static/images/avatars/default.png" alt="Second Place">
+                        <span class="username">Player 2</span>
+                        <span class="score">9800 pts</span>
+                    </div>
+                </div>
+                <div class="podium first">
+                    <div class="player-info">
+                        <span class="rank">1</span>
+                        <img src="/static/images/avatars/default.png" alt="First Place">
+                        <span class="username">Player 1</span>
+                        <span class="score">10000 pts</span>
+                    </div>
+                </div>
+                <div class="podium third">
+                    <div class="player-info">
+                        <span class="rank">3</span>
+                        <img src="/static/images/avatars/default.png" alt="Third Place">
+                        <span class="username">Player 3</span>
+                        <span class="score">9500 pts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scoreboard-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Challenges Completed</th>
+                            <th>Points</th>
+                            <th>Last Active</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scoreboardBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="statistics-panel">
+            <h2>Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Players</h3>
+                    <span id="totalPlayers">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Challenges Solved</h3>
+                    <span id="totalSolved">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <span id="avgScore">0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/scoreboard.js"></script>
+</body>
+</html>
